@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Affirmations for My Girlfriend</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #e91e63;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+        
+        .heart {
+            color: #e91e63;
+            font-size: 3rem;
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .affirmation-box {
+            background-color: #fff5f7;
+            border: 2px dashed #e91e63;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .affirmation-text {
+            font-size: 1.5rem;
+            color: #333;
+            line-height: 1.6;
+            font-style: italic;
+        }
+        
+        .refresh-btn {
+            background: linear-gradient(to right, #e91e63, #ff4081);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+        }
+        
+        .refresh-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.4);
+        }
+        
+        .refresh-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .counter {
+            margin-top: 20px;
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>For My Beautiful Girlfriend</h1>
+        <div class="heart">Ann</div>
+        
+        <div class="affirmation-box">
+            <p id="affirmation" class="affirmation-text">Click the button below to see how much I love you!</p>
+        </div>
+        
+        <button id="refreshBtn" class="refresh-btn">Show Me Love</button>
+        
+        <div class="counter">
+            Affirmation <span id="counter">0</span> of <span id="total">50</span>
+        </div>
+        
+        <div class="footer">
+            Made with ❤️ for the most amazing person in my life Ann 
+        </div>
+    </div>
+
+    <script>
+        // Collection of love affirmations
+        const affirmations = [
+            "Every day with you feels like a beautiful dream I never want to wake up from.",
+            "Your smile is my favorite sight in the world, and it brightens even my darkest days.",
+            "I fall in love with you more and more each day, and I didn't even know that was possible.",
+            "You are the missing piece I never knew I was searching for.",
+            "Being with you makes me a better person, and I'm so grateful for your love.",
+            "Your love gives me strength and courage to face anything life throws at us.",
+            "I love the way you laugh, the way you think, and the way you make me feel.",
+            "You are my sunshine on cloudy days and my calm in the storm.",
+            "My heart skips a beat every time I see you, even after all this time.",
+            "I love you more than words could ever possibly express.",
+            "You are the most beautiful person I've ever known, inside and out.",
+            "I cherish every moment we spend together, no matter how ordinary.",
+            "Your love has transformed my life in the most wonderful ways.",
+            "I'm so proud to call you mine, and I hope you're just as proud to call me yours.",
+            "You understand me in ways no one else ever has or ever will.",
+            "My favorite place in the world is wherever you are.",
+            "I love how we can be completely ourselves with each other.",
+            "You make my heart feel so full, it might just burst with happiness.",
+            "I love the little things about you that nobody else notices.",
+            "You are my greatest adventure and my safest harbor.",
+            "I love you not only for who you are but for who I am when I'm with you.",
+            "Your voice is my favorite sound, and your name is my favorite word.",
+            "I would choose you over and over again, without pause, without doubt.",
+            "You've seen me at my worst and still love me unconditionally.",
+            "My love for you grows stronger with each passing moment.",
+            "You are the reason I believe in soulmates.",
+            "I love how we can communicate with just a look or a touch.",
+            "You make ordinary moments extraordinary just by being there.",
+            "I love the way you care for others and how big your heart is.",
+            "You are my today and all of my tomorrows.",
+            "I love how you challenge me to be a better version of myself.",
+            "You are the first thing I think about when I wake up and the last before I sleep.",
+            "I love how we can be silly together and not care what anyone thinks.",
+            "You are my best friend and the love of my life all in one.",
+            "I love the way your eyes light up when you talk about things you're passionate about.",
+            "You make everything better just by being in my life.",
+            "I love how we support each other's dreams and aspirations.",
+            "You are the most incredible person I've ever met.",
+            "I love how we can sit in comfortable silence and still feel connected.",
+            "You make me feel loved, valued, and understood in ways I never thought possible.",
+            "I love how you know exactly what to say to make me feel better.",
+            "You are my safe place in a chaotic world.",
+            "I love the way you smell, the way you laugh, the way you hold my hand.",
+            "You are my greatest blessing and my biggest motivation.",
+            "I love how we can be completely honest with each other without fear.",
+            "You make every day worth waking up for.",
+            "I love how you accept me, flaws and all.",
+            "You are the most important person in my life, and I cherish you.",
+            "I love how we can talk for hours or just enjoy the quiet together.",
+            "You are my forever and always, no matter what life brings."
+        ];
+
+        let usedAffirmations = [];
+        let currentIndex = 0;
+        const totalAffirmations = affirmations.length;
+
+        // Display total count
+        document.getElementById('total').textContent = totalAffirmations;
+
+        // Function to get a random affirmation that hasn't been used recently
+        function getRandomAffirmation() {
+            // If we've shown all affirmations, reset the used list
+            if (usedAffirmations.length >= totalAffirmations) {
+                usedAffirmations = [];
+            }
+            
+            // Filter out used affirmations
+            const availableAffirmations = affirmations.filter(
+                (_, index) => !usedAffirmations.includes(index)
+            );
+            
+            // Get a random index from available affirmations
+            const randomIndex = Math.floor(Math.random() * availableAffirmations.length);
+            const affirmationIndex = affirmations.indexOf(availableAffirmations[randomIndex]);
+            
+            // Add to used list
+            usedAffirmations.push(affirmationIndex);
+            
+            return {
+                text: availableAffirmations[randomIndex],
+                index: affirmationIndex + 1
+            };
+        }
+
+        // Function to display a new affirmation
+        function displayNewAffirmation() {
+            const affirmationData = getRandomAffirmation();
+            document.getElementById('affirmation').textContent = affirmationData.text;
+            document.getElementById('counter').textContent = affirmationData.index;
+            
+            // Add a little animation effect
+            const affirmationBox = document.querySelector('.affirmation-box');
+            affirmationBox.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                affirmationBox.style.transform = 'scale(1)';
+            }, 150);
+        }
+
+        // Add event listener to the refresh button
+        document.getElementById('refreshBtn').addEventListener('click', displayNewAffirmation);
+
+        // Display the first affirmation on page load
+        displayNewAffirmation();
+    </script>
+</body>
+</html>
